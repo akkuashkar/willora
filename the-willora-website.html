@@ -433,7 +433,7 @@
     .why h2{font-size:11.5vw}
   }
 
-  /* ---------- Design layer: preloader, marquee, badge, grain, glow, cursor ---------- */
+  /* ---------- Design layer: preloader, marquee, badge, grain, glow ---------- */
 
   /* Gradient glows over the flat section colours */
   header{background:radial-gradient(700px 320px at 12% -60%,rgba(255,122,61,.30),transparent 65%),var(--red)}
@@ -604,31 +604,6 @@
   .svc-preview[data-theme="5"],.svc:nth-child(5) .svc-thumb{background:radial-gradient(440px 300px at 12% 88%,rgba(140,15,15,.95),transparent 64%),linear-gradient(140deg,#3a1408,#0f0603)}
   .svc-preview[data-theme="6"],.svc:nth-child(6) .svc-thumb{background:radial-gradient(420px 300px at 88% 16%,rgba(248,238,219,.85),transparent 60%),linear-gradient(140deg,#8c0f0f,#2e0f0b)}
 
-  /* Custom cursor — fine pointers only, enabled by JS */
-  .cursor-dot,.cursor-ring{display:none}
-  body.has-cursor,body.has-cursor a,body.has-cursor button,body.has-cursor .svc{cursor:none}
-  body.has-cursor .cursor-dot,body.has-cursor .cursor-ring{
-    display:flex;position:fixed;left:0;top:0;z-index:600;pointer-events:none;
-    border-radius:50%;align-items:center;justify-content:center;
-  }
-  .cursor-dot{width:7px;height:7px;background:var(--cream);box-shadow:0 0 0 1px rgba(77,7,7,.35);
-    transform:translate(-50%,-50%);transition:opacity .2s ease}
-  .cursor-ring{width:38px;height:38px;border:2px solid var(--cream);box-shadow:0 0 0 1px rgba(77,7,7,.25),inset 0 0 0 1px rgba(77,7,7,.18);
-    transform:translate(-50%,-50%);
-    transition:width .3s var(--ease),height .3s var(--ease),background .25s ease,border-color .25s ease}
-  .cursor-ring span{font-size:10px;font-weight:800;letter-spacing:.18em;color:var(--red);
-    opacity:0;transition:opacity .2s ease}
-  .cursor-ring.is-hover{width:62px;height:62px;background:rgba(248,238,219,.22)}
-  .cursor-ring.is-label{width:84px;height:84px;background:var(--cream);
-    border-color:var(--cream);box-shadow:0 18px 36px rgba(0,0,0,.35)}
-  .cursor-ring.is-label span{opacity:1}
-  body.cursor-label .cursor-dot{opacity:0}
-  body.cursor-dark .cursor-dot{background:var(--red)}
-  body.cursor-dark .cursor-ring{border-color:var(--red)}
-  body.cursor-dark .cursor-ring.is-hover{background:rgba(140,15,15,.14)}
-  body.cursor-dark .cursor-ring.is-label{background:var(--red);border-color:var(--red)}
-  body.cursor-dark .cursor-ring.is-label span{color:var(--cream)}
-
   @media (max-width:1020px){
     .badge{left:auto;right:14px;bottom:-46px;width:118px;height:118px}
     .badge-center{font-size:40px}
@@ -651,8 +626,6 @@
     .marquee-track,.badge-ring{animation:none}
     .js .preloader{display:none}
     .js .badge{opacity:1;scale:1}
-    .cursor-dot,.cursor-ring{display:none!important}
-    body.has-cursor,body.has-cursor a,body.has-cursor button{cursor:auto}
   }
 
 </style>
@@ -835,9 +808,6 @@
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
-<div class="cursor-ring" id="cursorRing" aria-hidden="true"><span>VIEW</span></div>
-
 <script>
   var burger = document.getElementById('burger');
   var nav = document.getElementById('mainnav');
@@ -938,31 +908,6 @@
           el.style.setProperty('--ry', '0deg');
         });
       });
-
-    /* Custom cursor: dot tracks instantly, ring trails behind */
-    document.body.classList.add('has-cursor');
-    var cursorDot = document.getElementById('cursorDot');
-    var cursorRing = document.getElementById('cursorRing');
-    var mouseX = innerWidth / 2, mouseY = innerHeight / 2, ringX = mouseX, ringY = mouseY;
-    document.addEventListener('pointermove', function (e) {
-      mouseX = e.clientX; mouseY = e.clientY;
-      cursorDot.style.left = mouseX + 'px';
-      cursorDot.style.top = mouseY + 'px';
-      var labelled = e.target.closest('.svc, .work-item, .ph-about, .hero .frame');
-      var hoverable = e.target.closest('a, button');
-      cursorRing.classList.toggle('is-label', !!labelled);
-      cursorRing.classList.toggle('is-hover', !!hoverable && !labelled);
-      document.body.classList.toggle('cursor-label', !!labelled);
-      document.body.classList.toggle('cursor-dark',
-        !!e.target.closest('.about, .approach, .marquee, .frame, .btn-cream'));
-    }, { passive: true });
-    (function cursorLoop() {
-      ringX += (mouseX - ringX) * 0.16;
-      ringY += (mouseY - ringY) * 0.16;
-      cursorRing.style.left = ringX + 'px';
-      cursorRing.style.top = ringY + 'px';
-      requestAnimationFrame(cursorLoop);
-    })();
 
     /* Services hover image reveal: preview card follows the pointer */
     var svcPreview = document.getElementById('svcPreview');
